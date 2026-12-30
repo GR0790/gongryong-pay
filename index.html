@@ -401,22 +401,83 @@
       var GR_CHANNEL_PLUGIN_KEY = "66c596c9-3225-4678-b746-0c024efd6f01";
       (function(){var w=window;if(w.ChannelIO){return w.console.error("ChannelIO script included twice.");}var ch=function(){ch.c(arguments);};ch.q=[];ch.c=function(args){ch.q.push(args);};w.ChannelIO=ch;function l(){if(w.ChannelIOInitialized){return;}w.ChannelIOInitialized=true;var s=document.createElement("script");s.type="text/javascript";s.async=true;s.src="https://cdn.channel.io/plugin/ch-plugin-web.js";var x=document.getElementsByTagName("script")[0];if(x.parentNode){x.parentNode.insertBefore(s,x);}}if(document.readyState==="complete"){l();}else{w.addEventListener("DOMContentLoaded",l);w.addEventListener("load",l);}})();
 
+      var MEMBER_HASH_ENDPOINT = "https://channeltalk-member-hash.benzman0790.workers.dev/";
+      var grMemberBootSeq = 0;
+      var grMemberBooted = false;
+      function fetchMemberHash(memberId) {
+          var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var timer = controller ? setTimeout(function(){ controller.abort(); }, 6000) : null;
+          return fetch(MEMBER_HASH_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ memberId: String(memberId) }),
+              credentials: 'omit',
+              cache: 'no-store',
+              signal: controller ? controller.signal : undefined
+          }).then(function(res){
+              if (!res.ok) { throw new Error('member hash ' + res.status); }
+              return res.json();
+          }).then(function(data){
+              if (!data || typeof data.memberHash !== 'string' || !/^[0-9a-f]{64}$/.test(data.memberHash)) { throw new Error('invalid member hash'); }
+              return data.memberHash;
+          }).catch(function(err){
+              try { console.warn('memberHash fetch failed', err); } catch(e){}
+              return null;
+          }).then(function(hash){
+              if (timer) { clearTimeout(timer); }
+              return hash;
+          });
+      }
+      function grBootAnonymous() {
+          grMemberBooted = false;
+          ChannelIO('boot', {
+            "pluginKey": GR_CHANNEL_PLUGIN_KEY,
+            "hideChannelButtonOnBoot": true
+          });
+      }
+      function grBootMember(name, phone, opts) {
+          opts = opts || {};
+          var digits = String(phone || '').replace(/[^0-9]/g, '');
+          if (!digits) { if (opts.onFetchError) { opts.onFetchError(); } return; }
+          var seq = ++grMemberBootSeq;
+          try { ChannelIO('shutdown'); } catch (e) {}
+          fetchMemberHash(digits).then(function(memberHash) {
+              if (seq !== grMemberBootSeq) { return; }
+              if (!memberHash) {
+                  grMemberBooted = false;
+                  if (opts.onFetchError) { opts.onFetchError(); }
+                  return;
+              }
+              ChannelIO('boot', {
+                  "pluginKey": GR_CHANNEL_PLUGIN_KEY,
+                  "hideChannelButtonOnBoot": true,
+                  "memberId": digits,
+                  "memberHash": memberHash,
+                  "profile": { "name": name || undefined, "mobileNumber": digits }
+              }, function(error, user) {
+                  if (seq !== grMemberBootSeq) { return; }
+                  var ok = !error && !!user;
+                  grMemberBooted = ok;
+                  if (opts.onSuccess) { opts.onSuccess(error, user); }
+                  if (ok) {
+                      if (opts.showMessenger) { ChannelIO('showMessenger'); }
+                  } else if (opts.onBootError) {
+                      opts.onBootError(error, user);
+                  }
+              });
+          });
+      }
+
       // [자동 로그인] 저장된 이름·번호가 있으면 그 정보로 부트합니다.
       var savedPhone = localStorage.getItem('grpay_phone');
       var savedName = localStorage.getItem('grpay_name');
 
       if (savedPhone) {
-          ChannelIO('boot', {
-            "pluginKey": GR_CHANNEL_PLUGIN_KEY,
-            "hideChannelButtonOnBoot": true,
-            "memberId": savedPhone,
-            "profile": { "name": savedName, "mobileNumber": savedPhone }
+          grBootMember(savedName, savedPhone, {
+              onFetchError: function() { grBootAnonymous(); }
           });
       } else {
-          ChannelIO('boot', {
-            "pluginKey": GR_CHANNEL_PLUGIN_KEY,
-            "hideChannelButtonOnBoot": true
-          });
+          grBootAnonymous();
       }
 
       // [기능 1] 전화번호 자동 하이픈 (-) 추가 및 검사
@@ -455,7 +516,15 @@
       window.startConsult = function() {
           var checkPhone = localStorage.getItem('grpay_phone');
           if (checkPhone) {
-              ChannelIO('showMessenger');
+              if (grMemberBooted) {
+                  ChannelIO('showMessenger');
+              } else {
+                  grBootMember(localStorage.getItem('grpay_name') || '', checkPhone, {
+                      showMessenger: true,
+                      onFetchError: function() { alert('상담 연결에 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.'); },
+                      onBootError: function() { alert('상담 연결에 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.'); }
+                  });
+              }
           } else {
               document.getElementById('login-modal').style.display = 'flex';
               document.body.style.overflow = 'hidden';
@@ -502,14 +571,13 @@
 
           ChannelIO('shutdown');
           setTimeout(function(){
-              ChannelIO('boot', {
-                  "pluginKey": GR_CHANNEL_PLUGIN_KEY,
-                  "hideChannelButtonOnBoot": true,
-                  "memberId": cleanPhone,
-                  "profile": { "name": name, "mobileNumber": cleanPhone }
-              }, function(error, user) {
-                  closeModal();
-                  ChannelIO('showMessenger');
+              grBootMember(name, cleanPhone, {
+                  showMessenger: true,
+                  onSuccess: function(error, user) {
+                      if (!error && user) { closeModal(); }
+                  },
+                  onFetchError: function() { alert('상담 연결에 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.'); },
+                  onBootError: function() { alert('상담 연결에 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.'); }
               });
           }, 100);
       }
