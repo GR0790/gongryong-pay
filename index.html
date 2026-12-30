@@ -569,7 +569,6 @@
               }
           } catch (e) { /* 전환 이벤트 실패가 상담 연결을 막지 않습니다. */ }
 
-          ChannelIO('shutdown');
           setTimeout(function(){
               grBootMember(name, cleanPhone, {
                   showMessenger: true,
