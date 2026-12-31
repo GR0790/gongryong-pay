@@ -7,12 +7,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://xn--ob0b39t2wlgzl.com/services/gift-card/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://xn--ob0b39t2wlgzl.com/services/micropayment/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -61,12 +55,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://xn--ob0b39t2wlgzl.com/blog/1/</loc>
-    <lastmod>2026-11-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://xn--ob0b39t2wlgzl.com/blog/2/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -75,12 +63,6 @@
   <url>
     <loc>https://xn--ob0b39t2wlgzl.com/blog/4/</loc>
     <lastmod>2026-10-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://xn--ob0b39t2wlgzl.com/blog/5/</loc>
-    <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

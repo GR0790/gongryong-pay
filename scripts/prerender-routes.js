@@ -13,12 +13,6 @@ const SITE = 'https://xn--ob0b39t2wlgzl.com';
 const BRAND = '공룡페이';
 
 const ROUTE_META = {
-  '/services/gift-card': {
-    title: '상품권 매입 | 발행사·잔액 확인 후 절차 안내 | 공룡페이',
-    description:
-      '모바일 상품권과 기프트카드를 맡길 때 먼저 확인해야 할 항목을 정리했습니다. 발행사와 잔액, 남은 기간, 명의 등록 여부를 확인한 뒤 조건과 절차를 안내합니다.',
-    crumbs: [['공룡페이', '/'], ['상품권 매입', '/services/gift-card/']],
-  },
   '/services/micropayment': {
     title: '휴대폰 한도 상품권 구매 | 한도·절차 안내 | 공룡페이',
     description:
@@ -26,10 +20,10 @@ const ROUTE_META = {
     crumbs: [['공룡페이', '/'], ['휴대폰 한도 상품권 구매', '/services/micropayment/']],
   },
   '/services/information-fee': {
-    title: '콘텐츠이용료 매입 | 계정·한도 확인 안내 | 공룡페이',
+    title: '정보,콘텐츠이용료 매입 | 계정·한도 확인 안내 | 공룡페이',
     description:
-      '콘텐츠이용료로 구매한 게임 재화와 디지털 아이템을 매입하는 절차를 안내합니다. 스토어 계정과 한도, 환불 기준을 확인한 뒤 조건을 안내합니다.',
-    crumbs: [['공룡페이', '/'], ['콘텐츠이용료 매입', '/services/information-fee/']],
+      '정보,콘텐츠이용료로 구매한 게임 재화와 디지털 아이템을 매입하는 절차를 안내합니다. 스토어 계정과 한도, 환불 기준을 확인한 뒤 조건을 안내합니다.',
+    crumbs: [['공룡페이', '/'], ['정보,콘텐츠이용료 매입', '/services/information-fee/']],
   },
   '/how-to-use': {
     title: '이용 절차 — 접수부터 진행 확인까지 | 공룡페이',
@@ -40,19 +34,19 @@ const ROUTE_META = {
   '/faq': {
     title: '자주 묻는 질문 | 공룡페이',
     description:
-      '창구별로 자주 나오는 질문을 모았습니다. 상품권·휴대폰 한도·콘텐츠이용료 각각 무엇을 먼저 확인하는지, 상담은 어떻게 시작하는지 답합니다.',
+      '휴대폰 한도 상품권 구매와 정보,콘텐츠이용료 매입에 대해 자주 나오는 질문을 모았습니다. 무엇을 먼저 확인하는지, 상담은 어떻게 시작하는지 답합니다.',
     crumbs: [['공룡페이', '/'], ['자주 묻는 질문', '/faq/']],
   },
   '/blog': {
-    title: '이야기 — 상품권과 결제 절차 정리 | 공룡페이',
+    title: '이야기 — 휴대폰 한도와 정보,콘텐츠이용료 정리 | 공룡페이',
     description:
-      '상품권 잔액 확인, 휴대폰 한도, 콘텐츠이용료 계정 확인까지. 상담 전에 알아두면 좋은 내용을 정리했습니다.',
+      '휴대폰 한도 확인, 정보,콘텐츠이용료 계정 확인까지. 상담 전에 알아두면 좋은 내용을 정리했습니다.',
     crumbs: [['공룡페이', '/'], ['이야기', '/blog/']],
   },
   '/contact': {
     title: '상담 — 채널톡 1:1 문의 | 공룡페이',
     description:
-      '상황을 한 줄로 적고 성함과 연락처를 남기면 맞는 창구의 상담으로 이어집니다. 통화로 확인한 조건도 채팅 기록에 함께 남겨 드립니다.',
+      '상황을 한 줄로 적고 성함과 연락처를 남기면 채널톡 1:1 상담으로 이어집니다. 통화로 확인한 조건도 채팅 기록에 함께 남겨 드립니다.',
     crumbs: [['공룡페이', '/'], ['상담', '/contact/']],
   },
   '/privacy': {
@@ -93,9 +87,8 @@ if (fs.existsSync(postsFile)) {
 
 // 사이트 안내 링크(noscript 블록 하단에 붙는 내부 링크). 크롤러가 JS 없이도 경로를 찾도록 돕습니다.
 const NAV_LINKS = [
-  ['상품권 매입', '/services/gift-card/'],
   ['휴대폰 한도 상품권 구매', '/services/micropayment/'],
-  ['콘텐츠이용료 매입', '/services/information-fee/'],
+  ['정보,콘텐츠이용료 매입', '/services/information-fee/'],
   ['이용 절차', '/how-to-use/'],
   ['자주 묻는 질문', '/faq/'],
   ['이야기', '/blog/'],
@@ -198,11 +191,11 @@ function noscriptBlock(route, heading, description) {
       <div style="max-width: 720px; margin: 56px auto; padding: 0 24px; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #0b1020; line-height: 1.75">
         <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 12px">${esc(heading)}</h1>
         <p style="margin: 0 0 18px; color: #48536b">${esc(description)}</p>
-        <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #334155">세 개의 창구</p>
+        <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #334155">이용 안내</p>
         <ul style="margin: 0; padding-left: 18px; font-size: 14px">
 ${links}
         </ul>
-        <p style="margin: 18px 0 0; font-size: 13px; color: #6e7789">${esc(BRAND)} · 수단별 1:1 안내 · 채널톡 상담 24시간 · 전화 010-2138-0790</p>
+        <p style="margin: 18px 0 0; font-size: 13px; color: #6e7789">${esc(BRAND)} · 채널톡 상담 24시간 · 전화 010-2138-0790</p>
       </div>
     </noscript>
     <!--seo-noscript-end-->`;

@@ -116,7 +116,7 @@ const BlogPost: React.FC = () => {
                 <br className="hidden sm:block" /> 상담으로 확인하세요.
               </p>
               <p className="mt-3 text-[13px] leading-[1.9] text-ink-soft">
-                상품권 종류나 결제 방법만 알려주시면 가능한 조건을 짚어 안내드립니다.
+                원하는 상품권이나 게임·아이템만 알려주시면 가능한 조건을 짚어 안내드립니다.
               </p>
               <div className="mt-6">
                 <ConsultButton />
@@ -130,7 +130,7 @@ const BlogPost: React.FC = () => {
                 <p className="text-[10.5px] uppercase tracking-[0.18em] text-violet">Written by</p>
                 <p className="mt-3 font-display text-[1rem] text-ink">{site.name} 에디터</p>
                 <p className="mt-2 text-[12px] leading-[1.9] text-ink-soft">
-                  상품권과 결제 절차를 준비하는 분들이 자주 묻는 것들을 정리합니다.
+                  휴대폰 한도와 정보,콘텐츠이용료 절차를 준비하는 분들이 자주 묻는 것들을 정리합니다.
                 </p>
               </div>
               <div>

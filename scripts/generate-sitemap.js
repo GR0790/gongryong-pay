@@ -15,7 +15,6 @@ const CONTENT_UPDATED = '2026-12-31';
 // 블로그 외 고정 페이지 목록
 const STATIC_PAGES = [
   '/',
-  '/services/gift-card',
   '/services/micropayment',
   '/services/information-fee',
   '/how-to-use',
