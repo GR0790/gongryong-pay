@@ -1,7 +1,7 @@
 {
   "name": "공룡페이 — 상품권·결제 절차 안내",
   "short_name": "공룡페이",
-  "description": "상품권 매입과 모바일 상품권 구매, 카드 결제, 정보이용료 게임재화 구매 절차를 안내하는 사이트",
+  "description": "상품권 매입과 휴대폰 한도 상품권 구매, 콘텐츠이용료 매입 절차를 안내하는 사이트",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0A0E1A",

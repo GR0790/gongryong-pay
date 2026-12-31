@@ -19,6 +19,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const LEGACY_REDIRECTS: Record<string, string> = {
   "/services/ticket": "/services/gift-card",
   "/services/voucher": "/services/gift-card",
+  "/services/credit-card": "/",
   "/services/business": "/contact",
   "/reviews": "/how-to-use",
   "/safety": "/how-to-use",

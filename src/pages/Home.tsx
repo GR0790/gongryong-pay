@@ -9,7 +9,7 @@ import { site } from "../data/site";
 import { openConsult } from "../lib/consult";
 
 const heroValues = [
-  { value: "4", unit: "곳", label: "이용 창구", note: "상황에 맞는 한 곳" },
+  { value: "3", unit: "곳", label: "이용 창구", note: "상황에 맞는 한 곳" },
   { value: "24", unit: "시간", label: "상담 접수", note: "채널톡 1:1" },
   { value: "1:1", unit: "", label: "담당자 확인", note: "조건을 먼저 안내" },
   { value: "0", unit: "원", label: "상담 비용", note: "진행 전까지 무료" },
@@ -63,12 +63,12 @@ const moments = [
     body: "이번 달 사용액과 남은 한도를 확인하는 방법부터 알려드립니다.",
   },
   {
-    title: "카드 할부를 검토하고 있을 때",
-    body: "개월 수와 수수료를 더한 총액을 먼저 계산해 드립니다.",
+    title: "콘텐츠이용료로 게임 재화를 샀을 때",
+    body: "스토어 계정과 환불 기준을 함께 확인합니다.",
   },
   {
-    title: "게임 재화를 결제하기 전에",
-    body: "스토어 계정과 환불 기준을 함께 확인합니다.",
+    title: "정리할 것이 여러 가지일 때",
+    body: "상품권과 게임 재화를 한 번에 정리하는 순서를 안내합니다.",
   },
 ];
 
@@ -87,7 +87,7 @@ const homeFaq = [
   },
   {
     q: "금액과 조건은 어디서 정하나요?",
-    a: "상황을 확인한 뒤에 말씀드립니다. 통신사·카드사·발행사 정책에 따라 달라지므로 사이트에 미리 적어두지 않습니다.",
+    a: "상황을 확인한 뒤에 말씀드립니다. 통신사·발행사 정책에 따라 달라지므로 사이트에 미리 적어두지 않습니다.",
   },
 ];
 
@@ -172,7 +172,7 @@ const HeroConsultCard: React.FC = () => {
             <div className="my-1 border-t border-dashed border-white/15" />
             <dl className="mt-3 space-y-2 text-[12px]">
               {[
-                ["이용 안내", "상품권 · 결제 · 게임재화 4종"],
+                ["이용 안내", "상품권 · 휴대폰 한도 · 콘텐츠이용료 3종"],
                 ["상담 비용", "무료"],
                 ["연결 채널", "채널톡 1:1 · 24시간"],
               ].map(([k, v]) => (
@@ -190,7 +190,7 @@ const HeroConsultCard: React.FC = () => {
         </div>
 
         <span className="mt-4 flex items-center justify-center gap-1.5 text-[12px] font-semibold text-ink-muted transition-colors duration-300 group-hover:text-violet">
-          카드를 누르면 상담창이 열립니다
+          접수증을 누르면 상담창이 열립니다
           <span aria-hidden="true" className="text-[12px] transition-transform duration-300 group-hover:translate-x-0.5">
             →
           </span>
@@ -219,12 +219,12 @@ const HeroSection: React.FC = () => (
         <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/85 px-3.5 py-1.5">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet" />
           <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ink-soft">
-            Voucher · Mobile · Card · Digital
+            Voucher · Mobile · Content
           </p>
         </div>
 
         <h1 className="display-hero mt-7 break-keep text-ink">
-          휴대폰 소액결제 · 정보이용료,
+          휴대폰 한도 · 콘텐츠이용료,
           <br />
           <span className="bg-gradient-to-r from-violet-deep via-violet to-violet-light bg-clip-text text-transparent">
             남는 한도 바로 활용하세요.
@@ -232,7 +232,7 @@ const HeroSection: React.FC = () => (
         </h1>
 
         <p className="lead mt-7 max-w-xl">
-          통신사 소액결제·정보이용료·신용카드 한도부터 미사용 상품권 매입까지 — 복잡한 절차 없이
+          휴대폰 한도 상품권 구매부터 콘텐츠이용료 매입, 남은 상품권 정리까지 — 복잡한 절차 없이
           채널톡 1:1 상담으로 한 번에 안내합니다.
         </p>
 
@@ -314,14 +314,14 @@ const ServicesSection: React.FC = () => (
     <div className="wrap py-20 md:py-28">
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <SectionHead
-          eyebrow="Four desks"
+          eyebrow="Three desks"
           title={
             <>
-              네 개의 창구,
+              세 개의 창구,
               <br className="hidden md:block" /> 한 곳만 거치면 됩니다.
             </>
           }
-          lead="상품권 정리, 휴대폰 결제, 카드 결제, 게임 재화. 수단마다 확인할 것이 다르지만, 상담은 한 번만 시작하면 그 상황에 맞춰 이어집니다."
+          lead="상품권 정리, 휴대폰 한도 상품권 구매, 콘텐츠이용료 매입. 창구마다 확인할 것이 다르지만, 상담은 한 번만 시작하면 그 상황에 맞춰 이어집니다."
         />
         <div className="hidden shrink-0 md:block">
           <ArrowLink to="/how-to-use">전체 이용 절차 보기</ArrowLink>
@@ -529,10 +529,10 @@ const FAQTeaserSection: React.FC = () => (
 const Home: React.FC = () => (
   <>
     <SEO
-      title="상품권·카드·게임재화, 수단별 1:1 맞춤 안내"
-      description="상품권을 정리하는 일부터 카드 할부, 휴대폰 결제, 게임 재화 구매까지. 수단이 다르면 확인할 것도 달라서, 상황에 맞는 한 곳으로 안내합니다. 네 개의 창구를 두고 상담 한 번으로 이어집니다."
-      ogDescription="네 가지 이용 수단을 한 곳에서, 상황에 맞는 순서로 안내합니다. 성함과 연락처만 남기면 채널톡 1:1 상담이 열립니다."
-      keywords="상품권 매입,신용카드 할부,휴대폰 소액결제,게임재화 구매,이용 수단별 안내"
+      title="상품권·휴대폰 한도·콘텐츠이용료, 창구별 1:1 안내"
+      description="상품권을 정리하는 일부터 휴대폰 한도 상품권 구매, 콘텐츠이용료 매입까지. 창구가 다르면 확인할 것도 달라서, 상황에 맞는 한 곳으로 안내합니다. 세 개의 창구를 두고 상담 한 번으로 이어집니다."
+      ogDescription="세 가지 창구를 한 곳에서, 상황에 맞는 순서로 안내합니다. 성함과 연락처만 남기면 채널톡 1:1 상담이 열립니다."
+      keywords="상품권 매입,휴대폰 한도 상품권 구매,콘텐츠이용료 매입,이용 창구별 안내"
       faqItems={homeFaq.map((f) => ({ question: f.q, answer: f.a }))}
     />
     <HeroSection />

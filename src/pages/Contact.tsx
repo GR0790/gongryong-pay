@@ -28,7 +28,7 @@ const channels = [
 const ready = [
   "상품권 종류 또는 게임·아이템 (기억나는 단서도 괜찮습니다)",
   "금액 또는 장수",
-  "결제 방법 (휴대폰 · 카드 · 보유 상품권)",
+  "결제 방법 (휴대폰 한도 · 콘텐츠이용료 · 보유 상품권)",
   "진행을 희망하는 시점",
 ];
 
@@ -169,7 +169,7 @@ const Contact: React.FC = () => (
     <section className="bg-frost-deep">
       <div className="wrap flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
         <p className="text-[13px] text-ink-soft">
-          결제·정산 조건은 통신사·카드사·발행사의 약관을 따릅니다.{" "}
+          결제·정산 조건은 통신사·발행사의 약관을 따릅니다.{" "}
           <Link to="/terms" className="link-quiet">
             이용약관
           </Link>
